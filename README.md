@@ -12,7 +12,7 @@ LLMs are bad at arithmetic and outdated on tax rules. FinMate separates **reason
 
 ```
 User ──► FastAPI /api/chat ──► Agent loop (max 6 steps)
-                                 │  1. LLM (Llama 3.3 70B via Groq) decides which tool(s) to call
+                                 │  1. LLM (GPT-OSS 120B via Groq) decides which tool(s) to call
                                  │  2. Tools execute deterministically & return JSON
                                  │  3. Results are fed back; LLM explains them
                                  ▼
@@ -52,6 +52,6 @@ Open http://localhost:8000 · Run tests with `pytest -q`.
 3. Enter `GROQ_API_KEY` when prompted → **Apply**. Your URL: `https://finmate-ai-agent.onrender.com`.
 
 ## Tech stack
-Python · FastAPI · OpenAI SDK · Groq (Llama 3.3 70B) · HTML/CSS/JS · Pytest · GitHub Actions · Render
+Python · FastAPI · OpenAI SDK · Groq (GPT-OSS 120B) · HTML/CSS/JS · Pytest · GitHub Actions · Render
 
 > Educational estimates only — not financial or tax advice.

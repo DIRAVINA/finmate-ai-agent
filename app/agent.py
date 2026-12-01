@@ -32,11 +32,11 @@ class FinanceAgent:
             api_key=os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY"),
             base_url=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
         )
-        self.model = model or os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+        self.model = model or os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
         self.max_steps = max_steps
 
     def _complete(self, messages: list[dict], use_tools: bool = True):
-        kwargs = dict(model=self.model, messages=messages, temperature=0.1, max_tokens=1200)
+        kwargs = dict(model=self.model, messages=messages, temperature=0.1, max_tokens=4096)
         if use_tools:
             kwargs.update(tools=TOOL_SCHEMAS, tool_choice="auto")
         try:
